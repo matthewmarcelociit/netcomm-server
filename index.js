@@ -43,6 +43,15 @@ app.get("/api/inventory", (req, res) => {
   });
 });
 
+app.get("/api/sales", (req, res) => {
+  let sql = "SELECT * FROM `inventory`";
+  con.query(sql, function (err, result) {
+    if (err) throw err;
+    console.log(result);
+    res.send(result);
+  });
+});
+
 app.post("/api/nearest", jsonParser, (req, res) => {
   let changeNearestName = req.body.name;
   let sql = "UPDATE nearest SET name = '" + changeNearestName + "'";

@@ -32,15 +32,15 @@ CREATE TABLE `inventory` (
   `Prod_id` int(10) NOT NULL,
   `Prod_name` varchar(50) NOT NULL,
   `Platform` varchar(50) DEFAULT NULL,
-  `Stock_no.` int(10) NOT NULL,
-  `U_price` int(10) NOT NULL
+  `Stock_no` int(10) NOT NULL,
+  `U_price` decimal(15,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='for Inventory management';
 
 --
 -- Dumping data for table `inventory`
 --
 
-INSERT INTO `inventory` (`Prod_id`, `Prod_name`, `Platform`, `Stock_no.`, `U_price`) VALUES
+INSERT INTO `inventory` (`Prod_id`, `Prod_name`, `Platform`, `Stock_no`, `U_price`) VALUES
 (1, 'animal crossing new horizons', 'Nintendo Switch', 5, 2595),
 (2, 'astro bot', 'PlayStation 5', 4, 3899),
 (3, 'bayonetta 3', 'Nintendo Switch', 6, 2495),

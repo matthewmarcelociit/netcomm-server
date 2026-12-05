@@ -29,16 +29,16 @@ SET time_zone = "+00:00";
 -- Table structure for table `customer orders`
 --
 
-CREATE TABLE `customer_orders` (
-  `Order_no.` int(30) NOT NULL,
+CREATE TABLE `sales` (
+  `Order_no` int(30) NOT NULL,
   `Customer_firstname` varchar(50) NOT NULL,
   `Customer_lastname` varchar(50) NOT NULL,
   `Prod_id` int(10) NOT NULL,
   `Prod_name` varchar(50) NOT NULL,
   `Platform` varchar(50) NOT NULL,
-  `U_price` int(10) NOT NULL,
+  `U_price` decimal(15,2) NOT NULL,
   `U_quantity` int(4) NOT NULL,
-  `Total_price` int(10) NOT NULL,
+  `Total_price` decimal(15,2) NOT NULL,
   `Time` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -46,7 +46,7 @@ CREATE TABLE `customer_orders` (
 -- Dumping data for table `customer orders`
 --
 
-INSERT INTO `customer_orders` (`Order_no.`, `Customer_firstname`, `Customer_lastname`, `Prod_id`, `Prod_name`, `Platform`, `U_price`, `U_quantity`, `Total_price`, `Time`) VALUES
+INSERT INTO `sales` (`Order_no`, `Customer_firstname`, `Customer_lastname`, `Prod_id`, `Prod_name`, `Platform`, `U_price`, `U_quantity`, `Total_price`, `Time`) VALUES
 (1254876581, 'Super', 'Mario', 1, 'animal crossing new horizons', 'Nintendo Switch', 2595, 1, 2595, '9:30 AM'),
 (1235647832, 'Maria', 'Vince', 2, 'astro bot', 'PlayStation 5', 3899, 1, 3899, '12:30 PM');
 COMMIT;
