@@ -67,29 +67,27 @@ app.get("/api/product/:productId", (req, res) => {
 
 app.post("/api/checkout", jsonParser, (req, res) => {
   let id = Math.floor(Math.random() * 1000000000);
+  //let sku = Math.floor(Math.random() * 10000);
   let name = req.body.name;
   let items = req.body.items;
-  let values = [];
-  items.map((i, idx) => {
-    values += [
-      id,
-      name,
-      name,
-      i.sku,
-      i.name,
-      i.platform,
-      i.price,
-      1,
-      i.price,
-      "1:00 PM",
-    ];
-  });
+  let values = items.map((i) => [
+    id,
+    name,
+    name,
+    Math.floor(Math.random() * 1000),
+    i.name,
+    i.platform,
+    i.price,
+    1,
+    i.price,
+    "1:00 PM",
+  ]);
   let sql = "INSERT INTO sales VALUES ?";
   con.query(sql, [values], function (err, result) {
     if (err) throw err;
     console.log(result.affectedRows + " record(s) updated");
+    res.send(result.affectedRows + " record(s) updated");
   });
-  res.send(result.affectedRows + " record(s) updated");
 });
 
 // Start the server
